@@ -4469,3 +4469,7 @@ the process) and [`reference-arms.md`](evidence/sjl-11-001/reference-arms.md) (t
 engines' implementations before their cut-overs). With them come the adversarial corpus,
 [`tests/Adversarial/corpus.tsv`](../tests/Adversarial/corpus.tsv), and
 [`eng/adversarial-programs.py`](../eng/adversarial-programs.py), which writes both engines' programs from it.
+
+*Dated record, 2026-12-27 (SJL-16, the programme's close-out).* The reference arms S, V and J retired, with `run.sh` and `controls.py`; they are in git at `606751db`.
+The fast-path differential, the population generator and the scripts that read a retained run stay. Reports of a vulnerability go through GitHub's private reporting
+([SECURITY.md](../SECURITY.md)), and the .NET SDK is pinned to its 10.0.4xx band. No product code changed.

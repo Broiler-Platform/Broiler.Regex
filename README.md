@@ -64,3 +64,9 @@ for CI validation, cumulative preview numbering, package verification, and nuget
 
 Broiler.Regex is licensed under the [Apache License 2.0](https://github.com/Broiler-Platform/Broiler.RegEx/blob/main/LICENSE), which provides the
 software on an “AS IS” basis without warranties or conditions.
+
+## Maintenance and security
+
+How this library is released, how a defect is routed and how its data version moves is in the shared libraries'
+[maintenance guide](https://github.com/Broiler-Platform/Broiler.JS/blob/main/Broiler.ECMAScript/docs/maintenance.md). Vulnerabilities are reported privately, as
+[SECURITY.md](SECURITY.md) says.
