@@ -267,7 +267,7 @@ jobs:
 
   # Bundle sjl-11-001's check B-1, the host job of decision D14 (task 2.10 of SJL-11.2; R5, R6 and R10 of
   # docs/roadmap.md section 6; decision D35): Broiler.JS checked out at the forty-digit commit docs/roadmap.md's record
-  # of 2026-11-17 names, its SJL-11.5 branch (BROILER_JS_COMMIT below), and test262 at the pin the library job uses, its
+  # of 2026-12-27 names, on its default branch (BROILER_JS_COMMIT below), and test262 at the pin the library job uses, its
   # commit and the git tree of its test/ checked. scripts/test262-host/run.sh packs this commit's Broiler.Regex as the
   # version that Broiler.JS commit pins into a local feed listed first, the feed the only source of Broiler.Regex and the
   # packages restored into an empty folder; builds Broiler.JS's shell in Release against it, and checks that the
@@ -287,7 +287,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     env:
-      BROILER_JS_COMMIT: f690836dba19ded358aacc4b6edb9c8107a53ccf
+      BROILER_JS_COMMIT: 4b8e7bcd6d428c6dbf93b53a7cc8b383ae56dc42
       TEST262_COMMIT: ccaac100ff49d81e9ff47a75ff4c60e0bd3f262e
       TEST262_TREE: c022917030da8fbc09b7db8f9b7d55ccc5f5ebab
     defaults:

@@ -4392,6 +4392,20 @@ The rule does not say which way it is read; this note does not decide it, and le
 not in the rule's words: the rule names the commit both engines pin "after their cut-overs", so an end reading, if one
 is owed, is not part of task 4.2, the candidate reading.
 
+*Dated note, 2026-12-27: no end reading is owed, and the host job's Broiler.JS pin moves (no rule file changed; no reading
+changed).* **The end reading.** The question the note above leaves for the owner is answered. Broiler.VM's exit reading of
+SJL-11 (its `docs/javascript-shared-libraries/milestones/sjl-11-6-exit-reading.md`) asked it as Q-1, and the owner confirmed
+on 2026-12-27 that none is owed (answer 241a). Both cut-overs have merged, each on `0.1.0-preview.6`: Broiler.JS's
+`b2b226cd` and Broiler.VM's `221e61b6`.
+
+**The pin.** `BROILER_JS_COMMIT` moves from `f690836dba19ded358aacc4b6edb9c8107a53ccf`, the head of the SJL-11.5 branch,
+to `4b8e7bcd6d428c6dbf93b53a7cc8b383ae56dc42`, on Broiler.JS's default branch, so the job tests the engine as it is now.
+`f690836d` has since reached that branch too, so nothing had to be kept for it. A local run of
+`scripts/test262-host/run.sh` at the new pin, on this repository's `b288182`, is green, with the one listed failure and no
+other.
+
+**What task 4.2 waits on** is unchanged: the scratch branch `sjl-11-2-control-b`, for the owner to delete.
+
 **R11, read (decision D11).** Unicode data reaches the library through `Broiler.Unicode.Algorithms`
 `0.1.0-preview.5` alone, the version both engines admit, and compilation takes an `IUnicodeTables`.
 `CaseFolding`, its generated table and its generator are deleted. The tests and the probe read
