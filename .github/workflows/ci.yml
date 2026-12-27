@@ -39,7 +39,7 @@ jobs:
       - name: Set up .NET
         uses: actions/setup-dotnet@v6
         with:
-          dotnet-version: '10.0.x'
+          dotnet-version: '10.0.4xx'
 
       - name: Set up Node.js
         uses: actions/setup-node@v7
@@ -99,7 +99,7 @@ jobs:
       - name: Set up .NET
         uses: actions/setup-dotnet@v6
         with:
-          dotnet-version: '10.0.x'
+          dotnet-version: '10.0.4xx'
       - name: Build
         run: dotnet build tests/Regex.Architecture.Tests -c Release --nologo
       - name: SL1 to SL10, C1, C3 and C5
@@ -140,7 +140,7 @@ jobs:
       - name: Set up .NET
         uses: actions/setup-dotnet@v6
         with:
-          dotnet-version: '10.0.x'
+          dotnet-version: '10.0.4xx'
       - name: Publish with Native AOT
         run: |
           set -o pipefail
@@ -242,7 +242,7 @@ jobs:
       - name: Set up .NET
         uses: actions/setup-dotnet@v6
         with:
-          dotnet-version: '10.0.x'
+          dotnet-version: '10.0.4xx'
       - name: Publish the probe with Native AOT
         run: dotnet publish probes/Regex.Probe -c Release -r ${{ matrix.rid }} --nologo
       - name: Run the library job under Native AOT
@@ -332,7 +332,7 @@ jobs:
       - name: Set up .NET
         uses: actions/setup-dotnet@v6
         with:
-          dotnet-version: '10.0.x'
+          dotnet-version: '10.0.4xx'
       - name: Test the verdict's script
         run: python3 -m unittest discover -s scripts/test262-host/tests
       - name: Pack the candidate, build Broiler.JS's shell against it, run test262 and compare
@@ -375,7 +375,7 @@ jobs:
       - name: Set up .NET
         uses: actions/setup-dotnet@v6
         with:
-          dotnet-version: '10.0.x'
+          dotnet-version: '10.0.4xx'
       - name: Control 1, LimitExceeded naming steps answered NoMatch
         timeout-minutes: 10
         run: |
@@ -447,7 +447,7 @@ jobs:
       - name: Set up .NET
         uses: actions/setup-dotnet@v6
         with:
-          dotnet-version: '10.0.x'
+          dotnet-version: '10.0.4xx'
       - name: Build
         run: dotnet build tests/Regex.Fuzz -c Release --nologo
       - name: The declared session
@@ -478,7 +478,7 @@ jobs:
       - name: Set up .NET
         uses: actions/setup-dotnet@v6
         with:
-          dotnet-version: '10.0.x'
+          dotnet-version: '10.0.4xx'
       - name: Build with the declared defect planted
         run: dotnet build tests/Regex.Fuzz -c Release --nologo -p:RegexFuzzPlant=true
       - name: The declared seed finds it
@@ -516,7 +516,7 @@ jobs:
       - name: Set up .NET
         uses: actions/setup-dotnet@v6
         with:
-          dotnet-version: '10.0.x'
+          dotnet-version: '10.0.4xx'
       - name: Restore Hairs.Cli
         run: dotnet tool restore
       - name: Check the library against its generated artefacts
