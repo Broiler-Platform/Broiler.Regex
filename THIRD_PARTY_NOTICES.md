@@ -52,5 +52,4 @@ package carries none of it.
 
 The reference arms of bundle `sjl-11-001` were test-only copies of Broiler.VM's matcher and of Broiler.JS's translator, the
 latter derived in part from Yantra JS. They retired on 2026-12-27 and are in git at `606751db`, with this file's notes on them.
-Their population generator (`scripts/reference-arms/`) reads test262 at `ccaac100ff49d81e9ff47a75ff4c60e0bd3f262e` from a checkout
-given to it and writes the literals and strings it extracts into a population that is never committed.
+Their population went with them, but for the part `scripts/fast-paths/` draws from the grammar, which reads no other project's files.
