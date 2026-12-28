@@ -33,8 +33,8 @@ internal readonly record struct Token(TokenKind Kind, string Text, string Flags,
 /// <summary>
 /// The runner's declared grammar for test262's sources (task 2.10 of SJL-11.2; bundle <c>sjl-11-001</c>'s check B-2,
 /// "whose regular-expression literals the runner's declared grammar extracts"). It is the grammar of
-/// <c>scripts/reference-arms/generate_population.py</c>'s <c>scan_javascript</c>, which writes population P2 from the same
-/// suite, read over UTF-16 code units, with two changes: a literal's flags are every identifier character and backslash
+/// <c>scripts/reference-arms/generate_population.py</c>'s <c>scan_javascript</c> (in git at 606751db), which wrote population
+/// P2 from the same suite, read over UTF-16 code units, with two changes: a literal's flags are every identifier character and backslash
 /// after its closing slash, so that an escape in the flags is part of them and the flag parser refuses it; and a
 /// backslash before a line terminator ends the body with no literal (RegularExpressionBackslashSequence), where
 /// <c>scan_javascript</c> steps over both.

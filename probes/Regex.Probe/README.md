@@ -177,7 +177,7 @@ listed in test262/library-unreadable.txt with why; under the JIT and through the
 byte-identical". The runner's sources are `Broiler.Regex.Tests/Test262Library/*.cs`, which the probe's project file
 compiles in (`Test262Mode.cs` is the mode's own file) and `Test262LibraryRunnerTests` tests over sources it writes:
 - **The declared grammar** (`JavaScriptTokens.cs`) is population P2's `scan_javascript`
-  (`scripts/reference-arms/generate_population.py`) over UTF-16 code units, with two changes its summary states: a
+  (`scripts/reference-arms/generate_population.py`, in git at `606751db`) over UTF-16 code units, with two changes its summary states: a
   literal's flags run over backslashes too, so an escape in them is refused by the flag parser, and a backslash before
   a line terminator ends the body with no literal.
 - **A literal** is read by `BroilerRegex.Validate` over the flags' text and by `RegexFlagsText.Parse` then

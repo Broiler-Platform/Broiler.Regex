@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Broiler Platform contributors
 // SPDX-License-Identifier: Apache-2.0
 
-// The fast-path differential over population P4 (tests/ReferenceArms/README.md, "The fast-path differential"): the
+// The fast-path differential over population P4 (README.md beside this file): the
 // comparison FastPathDifferentialTests makes over the test suite's populations, made over P4. Each exec case of P4 runs
 // in both programs under the same ceilings (100,000 units and the engines' frames and trail); a case either program
 // stops at the step ceiling runs again in both under 10,000,000 units and is compared there; the status, the ceiling a
@@ -18,7 +18,7 @@ using Broiler.Regex.Compiling;
 using Broiler.Regex.Engine;
 using Broiler.Unicode.Tables;
 
-namespace Broiler.Regex.ReferenceArms;
+namespace Broiler.Regex.FastPaths;
 
 internal static class Program
 {
@@ -31,7 +31,7 @@ internal static class Program
     {
         if (args.Length != 2)
         {
-            Console.Error.WriteLine("usage: Regex.ReferenceArms.FastPaths <population>/P4.tsv.gz <out-directory>");
+            Console.Error.WriteLine("usage: Regex.FastPaths <population>/P4.tsv.gz <out-directory>");
             return 2;
         }
 
@@ -47,7 +47,7 @@ internal static class Program
         {
             if (line.Length == 0 || line[0] == '#')
                 continue;
-            var c = Harness.Parse(line);
+            var c = PopulationReader.Parse(line);
             var key = c.Pattern + "\u0000" + c.Flags;
             if (!string.Equals(key, lastKey, StringComparison.Ordinal))
             {

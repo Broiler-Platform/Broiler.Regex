@@ -1,7 +1,6 @@
 # SPDX-FileCopyrightText: 2026 Broiler Platform contributors
 # SPDX-License-Identifier: Apache-2.0
-"""The text form of bundle sjl-11-001's population and of the arms' answers, shared by the generator, the comparison
-and the classifier (README.md, "The files").
+"""The text form of the fast-path differential's population.
 
 A **string** (a pattern or a subject) is a sequence of UTF-16 code units, lone surrogates included. It is written as
 one or more segments joined by `+`; a segment is four upper-case hexadecimal digits per code unit, optionally followed
