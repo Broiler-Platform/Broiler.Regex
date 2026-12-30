@@ -3,15 +3,15 @@
 //
 // HAIRS Code Assurance
 // --------------------
-// Relevant units:   6
-// Annotated:        6/6
+// Relevant units:   7
+// Annotated:        7/7
 // Exempt:           9
-// Human-reviewed:   0/6
+// Human-reviewed:   0/7
 // IP risk:          None
 // Security risk:    High
 // Criteria:         2/1
 // Resource impact:  2/10 max
-// Unverified:       6
+// Unverified:       7
 //
 // GENERATED - DO NOT EDIT MANUALLY
 
@@ -42,10 +42,10 @@ namespace Broiler.Regex.Engine;
 /// alternation would compare them.
 /// </para>
 /// </remarks>
-// Hairs-AI:           Origin=AI; Spec=ECMA-262 s22.2.2.7; IP=None; Security=High; Resources=2; Fingerprint=40E33A
+// Hairs-AI:           Origin=AI; Spec=ECMA-262 s22.2.2.7; IP=None; Security=High; Resources=2; Fingerprint=DE711F
 // Hairs-Falsified-If: two strings that begin with the same character are kept in an order other than the class's, a string is kept under a character other than its first, or right to left other than its last, or a program's two occurrences of the same strings read in the same direction get two tables
 // Hairs-Human:        PENDING
-internal sealed class RegexStrings
+public sealed class RegexStrings
 {
     /// <summary>The characters a kept string begins with (its last, right to left), sorted and distinct.</summary>
     private readonly int[] _keys;
@@ -81,35 +81,45 @@ internal sealed class RegexStrings
     }
 
     /// <summary>
-    /// Whether the strings are read right to left, in a look-behind's body: a string is then kept by its last character,
+    /// Whether the strings are read right to left, in a look-behind's body (ECMA-262 §22.2.2.4): a string is then kept by its last character,
     /// and compared from it to its first.
     /// </summary>
-    internal bool RightToLeft { get; }
+    public bool RightToLeft { get; }
 
     /// <summary>
     /// Whether the strings were folded when parsed (a <c>v</c>-mode class under <c>i</c>): their code points are canonical,
     /// and a character of the subject is compared, and looked up, by its Canonicalize.
     /// </summary>
-    internal bool Folded { get; }
+    public bool Folded { get; }
 
-    /// <summary>The number of members: the candidate index past every string, where the class's single characters are tried.</summary>
-    // Hairs-AI:           Origin=AI; IP=None; Security=Low; Resources=0; Fingerprint=78ADB6
+    /// <summary>The number of members: the candidate index past every string, where the class's single characters are tried (ECMA-262 §22.2.2.7).</summary>
+    // Hairs-AI:           Origin=AI; IP=None; Security=Low; Resources=0; Fingerprint=DC3311
     // Hairs-Human:        PENDING
-    internal int Count => _members.Length;
+    public int Count => _members.Length;
 
     /// <summary>How many distinct characters strings begin with: the size of the search a lookup makes.</summary>
-    // Hairs-AI:           Origin=AI; IP=None; Security=Low; Resources=0; Fingerprint=272B61
+    // Hairs-AI:           Origin=AI; IP=None; Security=Low; Resources=0; Fingerprint=47FFFC
     // Hairs-Human:        PENDING
-    internal int KeyCount => _keys.Length;
+    public int KeyCount => _keys.Length;
+
+    /// <summary>
+    /// The character number <paramref name="index"/> of those strings begin with, or end with when the table is read
+    /// <see cref="RightToLeft"/>, in ascending order (ECMA-262 §22.2.2.7): with <see cref="FirstMember"/>, what a caller
+    /// that copies the table reads it by.
+    /// </summary>
+    /// <param name="index">From zero to <see cref="KeyCount"/>, exclusive.</param>
+    // Hairs-AI:           Origin=AI; IP=None; Security=Low; Resources=0; Fingerprint=B76412
+    // Hairs-Human:        PENDING
+    public int Key(int index) => _keys[index];
 
     /// <summary>
     /// The first member kept under <paramref name="key"/>, or <see cref="Count"/> when no string begins with it: a binary
     /// search over the keys.
     /// </summary>
-    // Hairs-AI:           Origin=AI; IP=None; Security=Medium; Resources=1; Fingerprint=25B128
+    // Hairs-AI:           Origin=AI; IP=None; Security=Medium; Resources=1; Fingerprint=776340
     // Hairs-Falsified-If: a key equal to the first or the last of the sorted keys is reported absent, or a character no string begins with is given a member
     // Hairs-Human:        PENDING
-    internal int FirstMember(int key)
+    public int FirstMember(int key)
     {
         var low = 0;
         var high = _keys.Length - 1;
@@ -127,15 +137,15 @@ internal sealed class RegexStrings
         return _members.Length;
     }
 
-    /// <summary>The member after <paramref name="member"/> in its group, or <see cref="Count"/> after the group's last.</summary>
-    // Hairs-AI:           Origin=AI; IP=None; Security=Low; Resources=0; Fingerprint=1235EC
+    /// <summary>The member after <paramref name="member"/> in its group, or <see cref="Count"/> after the group's last (ECMA-262 §22.2.2.7).</summary>
+    // Hairs-AI:           Origin=AI; IP=None; Security=Low; Resources=0; Fingerprint=11EB54
     // Hairs-Human:        PENDING
-    internal int NextMember(int member) => member + 1 < _groupEnds[member] ? member + 1 : _members.Length;
+    public int NextMember(int member) => member + 1 < _groupEnds[member] ? member + 1 : _members.Length;
 
-    /// <summary>The code points of the string at <paramref name="member"/>, as written.</summary>
-    // Hairs-AI:           Origin=AI; IP=None; Security=Low; Resources=0; Fingerprint=0BF70C
+    /// <summary>The code points of the string at <paramref name="member"/>, as written (ECMA-262 §22.2.2.7).</summary>
+    // Hairs-AI:           Origin=AI; IP=None; Security=Low; Resources=0; Fingerprint=6E86AD
     // Hairs-Human:        PENDING
-    internal ReadOnlySpan<int> Text(int member)
+    public ReadOnlySpan<int> Text(int member)
     {
         var number = _members[member];
         return _text.AsSpan(_textStarts[number], _textStarts[number + 1] - _textStarts[number]);

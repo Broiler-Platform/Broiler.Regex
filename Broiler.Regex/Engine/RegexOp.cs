@@ -60,9 +60,9 @@ namespace Broiler.Regex.Engine;
 /// the group's CaptureRange(ye, xe)), so no other instruction reads the direction.
 /// </para>
 /// </remarks>
-// Hairs-AI:           Origin=AI; Spec=ECMA-262 s22.2.2; IP=None; Security=Medium; Resources=0; Fingerprint=ECD892
+// Hairs-AI:           Origin=AI; Spec=ECMA-262 s22.2.2; IP=None; Security=Medium; Resources=0; Fingerprint=478EE4
 // Hairs-Human:        PENDING
-internal enum RegexOp : byte
+public enum RegexOp : byte
 {
     /// <summary>
     /// The matcher of a pattern character (§22.2.2.7, Atom :: PatternCharacter): CharacterSetMatcher over the one-member

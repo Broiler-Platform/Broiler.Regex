@@ -5,7 +5,7 @@
 // --------------------
 // Relevant units:   10
 // Annotated:        10/10
-// Exempt:           11
+// Exempt:           12
 // Human-reviewed:   0/10
 // IP risk:          None
 // Security risk:    High
@@ -29,6 +29,12 @@ namespace Broiler.Regex.Engine;
 /// </summary>
 /// <remarks>
 /// <para>
+/// <b>Public to be read, not to be built.</b> <see cref="BroilerRegex.Program"/> hands a pattern's program over, so that an
+/// engine can execute it by other means than this library's machine, as one does that writes machine code for a pattern.
+/// It has no public constructor and nothing public changes it. What each operation does is <see cref="RegexOp"/>'s to say,
+/// what each costs <see cref="RegexInstruction.Cost"/>'s, and a caller reads both for one <see cref="FormVersion"/> alone.
+/// </para>
+/// <para>
 /// <b>The specification it runs.</b> ECMA-262's Pattern semantics (§22.2.2) build a matcher out of continuations, and
 /// Broiler.VM's matcher (<c>JsRegExpMatcher</c>, decision D5's specification for the design and the units; none of its
 /// code is ported) lowers the same semantics to an instruction array run by one loop. A program here is that lowering's
@@ -40,11 +46,23 @@ namespace Broiler.Regex.Engine;
 /// into pairs <c>[low₀, high₀, low₁, high₁, …]</c>, so that one binary search tests a character.
 /// </para>
 /// </remarks>
-// Hairs-AI:           Origin=AI; Spec=JSD-0081 decisions D5 and D8; IP=None; Security=High; Resources=6; Fingerprint=E22681
+// Hairs-AI:           Origin=AI; Spec=JSD-0081 decisions D5 and D8; IP=None; Security=High; Resources=6; Fingerprint=971A41
 // Hairs-Falsified-If: two threads matching one program at the same time answer differently from one thread matching it twice, or a match call writes a field of the program
 // Hairs-Human:        PENDING
-internal sealed class RegexProgram
+public sealed class RegexProgram
 {
+    /// <summary>
+    /// The form of the programs this version of the library builds, in which it lowers ECMA-262's Pattern semantics
+    /// (§22.2.2): a number that moves when an operation, an operand, a cost or the order in which work is charged and done
+    /// changes its meaning, or an operation is added.
+    /// </summary>
+    /// <remarks>
+    /// A caller that executes a program itself refuses every form but the one it was written for. It is a property and not a
+    /// constant, because a constant would be copied into the caller when it is compiled and would answer for the version it
+    /// was compiled against, not for the one it runs with.
+    /// </remarks>
+    public static int FormVersion => 1;
+
     /// <summary>The instructions, the first at address zero.</summary>
     private readonly RegexInstruction[] _code;
 
@@ -105,11 +123,12 @@ internal sealed class RegexProgram
     /// </summary>
     internal int OrbitLength { get; }
 
-    /// <summary>The pattern's capturing groups, group 0 (the whole match) not counted.</summary>
-    internal int CaptureCount { get; }
+    /// <summary>The pattern's capturing groups, group 0 (the whole match) not counted (ECMA-262 §22.2.1.1, CountLeftCapturingParensWithin).</summary>
+    public int CaptureCount { get; }
 
     /// <summary>
-    /// The literal-prefix prefilter of task 2.4c (plan row 2.4c): the address of the one-character instruction every
+    /// The literal-prefix prefilter of task 2.4c (plan row 2.4c), for the search of RegExpBuiltinExec (ECMA-262 §22.2.7.2,
+    /// step 13): the address of the one-character instruction every
     /// attempt reads first, before any choice, or -1 when attempts read nothing that certain. An attempt at a position
     /// whose character that test refuses fails there, so a search tests each position with it alone and enters the
     /// program only where it holds (<see cref="RegexMachine"/>'s remarks, "The start-position scan").
@@ -121,43 +140,46 @@ internal sealed class RegexProgram
     /// assertion, a look-around, a class of strings, a run that may take nothing, a loop's bound check, leaves it -1. The
     /// program compiler sets it only with its fast paths on.
     /// </remarks>
-    internal int FirstTest { get; }
+    public int FirstTest { get; }
 
-    /// <summary>How many slots a match writes: two per group, group 0 included.</summary>
-    // Hairs-AI:           Origin=AI; IP=None; Security=Low; Resources=0; Fingerprint=577663
+    /// <summary>How many slots a match writes: two per group, group 0 included (the captures of ECMA-262 §22.2.2.1's MatchState).</summary>
+    // Hairs-AI:           Origin=AI; IP=None; Security=Low; Resources=0; Fingerprint=B86A0A
     // Hairs-Human:        PENDING
-    internal int SlotCount => 2 * (CaptureCount + 1);
+    public int SlotCount => 2 * (CaptureCount + 1);
 
-    /// <summary>The registers a match uses: the capture registers, then the quantifiers' loop registers.</summary>
-    internal int RegisterCount { get; }
+    /// <summary>
+    /// The registers a match uses, all -1 when an attempt begins: the capture registers, then the quantifiers' loop registers
+    /// (the captures of ECMA-262 §22.2.2.1's MatchState, and what §22.2.2.3.1's RepeatMatcher counts).
+    /// </summary>
+    public int RegisterCount { get; }
 
-    /// <summary>Whether a surrogate pair is one character: the pattern has <c>u</c> or <c>v</c>.</summary>
-    internal bool Unicode { get; }
+    /// <summary>Whether a surrogate pair is one character: the pattern has <c>u</c> or <c>v</c> (HasEitherUnicodeFlag, ECMA-262 §22.2.2.1).</summary>
+    public bool Unicode { get; }
 
-    /// <summary>The instructions, for the machine and for a test that reads the lowering.</summary>
-    // Hairs-AI:           Origin=AI; IP=None; Security=Low; Resources=0; Fingerprint=4B63A2
+    /// <summary>The instructions, the first at address zero, where an attempt begins (ECMA-262 §22.2.2.2, CompilePattern).</summary>
+    // Hairs-AI:           Origin=AI; IP=None; Security=Low; Resources=0; Fingerprint=308ED7
     // Hairs-Human:        PENDING
-    internal ReadOnlySpan<RegexInstruction> Code => _code;
+    public ReadOnlySpan<RegexInstruction> Code => _code;
 
-    /// <summary>The <paramref name="count"/> group numbers a back-reference reads, from entry <paramref name="first"/> of the program's list.</summary>
-    // Hairs-AI:           Origin=AI; IP=None; Security=Low; Resources=0; Fingerprint=E32DD4
+    /// <summary>The <paramref name="count"/> group numbers a back-reference reads, from entry <paramref name="first"/> of the program's list (ECMA-262 §22.2.2.9, AtomEscape).</summary>
+    // Hairs-AI:           Origin=AI; IP=None; Security=Low; Resources=0; Fingerprint=91B972
     // Hairs-Human:        PENDING
-    internal ReadOnlySpan<int> ReferencedGroups(int first, int count) => _referenced.AsSpan(first, count);
+    public ReadOnlySpan<int> ReferencedGroups(int first, int count) => _referenced.AsSpan(first, count);
 
-    /// <summary>The ranges of class <paramref name="index"/>, as pairs of inclusive bounds.</summary>
-    // Hairs-AI:           Origin=AI; IP=None; Security=Low; Resources=0; Fingerprint=150121
+    /// <summary>The ranges of class <paramref name="index"/>, as pairs of inclusive bounds, sorted and disjoint (a CharSet, ECMA-262 §22.2.2.1).</summary>
+    // Hairs-AI:           Origin=AI; IP=None; Security=Low; Resources=0; Fingerprint=ABF8FB
     // Hairs-Human:        PENDING
-    internal ReadOnlySpan<int> ClassRanges(int index) => _classes[index];
+    public ReadOnlySpan<int> ClassRanges(int index) => _classes[index];
 
-    /// <summary>The table of strings <paramref name="index"/>, which a <see cref="RegexOp.StringClass"/> names.</summary>
-    // Hairs-AI:           Origin=AI; IP=None; Security=Low; Resources=0; Fingerprint=516A25
+    /// <summary>The table of strings <paramref name="index"/>, which a <see cref="RegexOp.StringClass"/> names (ECMA-262 §22.2.2.7, Atom :: CharacterClass).</summary>
+    // Hairs-AI:           Origin=AI; IP=None; Security=Low; Resources=0; Fingerprint=6529BE
     // Hairs-Human:        PENDING
-    internal RegexStrings Strings(int index) => _strings[index];
+    public RegexStrings Strings(int index) => _strings[index];
 
-    /// <summary>How many tables of strings the program holds: one for each distinct class of strings, however often it occurs.</summary>
-    // Hairs-AI:           Origin=AI; IP=None; Security=Low; Resources=0; Fingerprint=1962ED
+    /// <summary>How many tables of strings the program holds: one for each distinct class of strings, however often it occurs (ECMA-262 §22.2.2.7).</summary>
+    // Hairs-AI:           Origin=AI; IP=None; Security=Low; Resources=0; Fingerprint=67823D
     // Hairs-Human:        PENDING
-    internal int StringTableCount => _strings.Length;
+    public int StringTableCount => _strings.Length;
 
     /// <summary>
     /// Matches <paramref name="subject"/> from <paramref name="start"/>, or at <paramref name="start"/> alone when

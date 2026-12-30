@@ -16,7 +16,67 @@ Broiler.Regex.BroilerRegex.get_CaptureCount() method System.Int32
 Broiler.Regex.BroilerRegex.get_Flags() method Broiler.Regex.RegexFlags
 Broiler.Regex.BroilerRegex.get_GroupNames() method Broiler.Regex.RegexGroupNames
 Broiler.Regex.BroilerRegex.get_Pattern() method System.String
+Broiler.Regex.BroilerRegex.get_Program() method Broiler.Regex.Engine.RegexProgram
 Broiler.Regex.BroilerRegex.get_SlotCount() method System.Int32
+Broiler.Regex.Engine.RegexInstruction struct
+Broiler.Regex.Engine.RegexInstruction.get_A() method System.Int32
+Broiler.Regex.Engine.RegexInstruction.get_B() method System.Int32
+Broiler.Regex.Engine.RegexInstruction.get_C() method System.Int32
+Broiler.Regex.Engine.RegexInstruction.get_Cost() method System.Int32
+Broiler.Regex.Engine.RegexInstruction.get_Op() method Broiler.Regex.Engine.RegexOp
+Broiler.Regex.Engine.RegexInstruction.get_RightToLeft() method System.Boolean
+Broiler.Regex.Engine.RegexOp enum
+Broiler.Regex.Engine.RegexOp.Any = 3
+Broiler.Regex.Engine.RegexOp.AnyButLineTerminator = 2
+Broiler.Regex.Engine.RegexOp.AtomRun = 27
+Broiler.Regex.Engine.RegexOp.Backreference = 21
+Broiler.Regex.Engine.RegexOp.BackreferenceIgnoringCase = 22
+Broiler.Regex.Engine.RegexOp.CanonicalClass = 16
+Broiler.Regex.Engine.RegexOp.Choice = 4
+Broiler.Regex.Engine.RegexOp.Class = 1
+Broiler.Regex.Engine.RegexOp.ClassIgnoringCase = 15
+Broiler.Regex.Engine.RegexOp.ClearCaptures = 7
+Broiler.Regex.Engine.RegexOp.CloseLookaround = 24
+Broiler.Regex.Engine.RegexOp.EnterBelowMinimum = 11
+Broiler.Regex.Engine.RegexOp.ExitAtMaximum = 10
+Broiler.Regex.Engine.RegexOp.Goto = 5
+Broiler.Regex.Engine.RegexOp.GreedyRun = 25
+Broiler.Regex.Engine.RegexOp.IncrementCounter = 9
+Broiler.Regex.Engine.RegexOp.LazyRun = 26
+Broiler.Regex.Engine.RegexOp.LineEnd = 18
+Broiler.Regex.Engine.RegexOp.LineStart = 17
+Broiler.Regex.Engine.RegexOp.Literal = 0
+Broiler.Regex.Engine.RegexOp.LiteralIgnoringCase = 14
+Broiler.Regex.Engine.RegexOp.NotWordEdge = 20
+Broiler.Regex.Engine.RegexOp.OpenLookaround = 23
+Broiler.Regex.Engine.RegexOp.RejectEmptyIteration = 12
+Broiler.Regex.Engine.RegexOp.SavePosition = 6
+Broiler.Regex.Engine.RegexOp.SetCounter = 8
+Broiler.Regex.Engine.RegexOp.StringClass = 28
+Broiler.Regex.Engine.RegexOp.Succeed = 13
+Broiler.Regex.Engine.RegexOp.WordEdge = 19
+Broiler.Regex.Engine.RegexOp.value__ field System.Byte
+Broiler.Regex.Engine.RegexProgram sealed class
+Broiler.Regex.Engine.RegexProgram.ClassRanges(System.Int32) method System.ReadOnlySpan`1<System.Int32>
+Broiler.Regex.Engine.RegexProgram.ReferencedGroups(System.Int32, System.Int32) method System.ReadOnlySpan`1<System.Int32>
+Broiler.Regex.Engine.RegexProgram.Strings(System.Int32) method Broiler.Regex.Engine.RegexStrings
+Broiler.Regex.Engine.RegexProgram.get_CaptureCount() method System.Int32
+Broiler.Regex.Engine.RegexProgram.get_Code() method System.ReadOnlySpan`1<Broiler.Regex.Engine.RegexInstruction>
+Broiler.Regex.Engine.RegexProgram.get_FirstTest() method System.Int32
+Broiler.Regex.Engine.RegexProgram.get_FormVersion() method static System.Int32
+Broiler.Regex.Engine.RegexProgram.get_RegisterCount() method System.Int32
+Broiler.Regex.Engine.RegexProgram.get_SlotCount() method System.Int32
+Broiler.Regex.Engine.RegexProgram.get_StringTableCount() method System.Int32
+Broiler.Regex.Engine.RegexProgram.get_Unicode() method System.Boolean
+Broiler.Regex.Engine.RegexStrings sealed class
+Broiler.Regex.Engine.RegexStrings.FirstMember(System.Int32) method System.Int32
+Broiler.Regex.Engine.RegexStrings.Key(System.Int32) method System.Int32
+Broiler.Regex.Engine.RegexStrings.NextMember(System.Int32) method System.Int32
+Broiler.Regex.Engine.RegexStrings.Text(System.Int32) method System.ReadOnlySpan`1<System.Int32>
+Broiler.Regex.Engine.RegexStrings.get_Count() method System.Int32
+Broiler.Regex.Engine.RegexStrings.get_Folded() method System.Boolean
+Broiler.Regex.Engine.RegexStrings.get_KeyCount() method System.Int32
+Broiler.Regex.Engine.RegexStrings.get_RightToLeft() method System.Boolean
 Broiler.Regex.RegexDiagnostic struct
 Broiler.Regex.RegexDiagnostic.MessageIdOf(Broiler.Regex.RegexDiagnosticCode) method static System.String
 Broiler.Regex.RegexDiagnostic.get_Argument() method System.String

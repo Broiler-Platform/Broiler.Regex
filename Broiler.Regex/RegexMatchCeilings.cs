@@ -43,8 +43,8 @@ namespace Broiler.Regex;
 /// <para>
 /// <b>Public since task 2.4c of SJL-11.2</b>, with the offset entry that takes it,
 /// <see cref="BroilerRegex.Match(ReadOnlySpan{char}, int, bool, Span{int}, RegexWorkCharge?, RegexMatchCeilings, out RegexLimit)"/>;
-/// fixed for <c>0.1.0-preview.6</c> by task 2.9, which moved it from <c>Broiler.Regex.Engine</c>, a namespace otherwise
-/// internal, the machine's (check A-4 reads it), to <c>Broiler.Regex</c>, where the rest of the engines' surface is. The default value is no set of
+/// fixed for <c>0.1.0-preview.6</c> by task 2.9, which moved it from <c>Broiler.Regex.Engine</c>, a namespace
+/// internal but for it until <see cref="BroilerRegex.Program"/>, the machine's (check A-4 reads it), to <c>Broiler.Regex</c>, where the rest of the engines' surface is. The default value is no set of
 /// ceilings: the entry refuses it as a broken precondition, so a caller always states its frame and trail ceilings.
 /// </para>
 /// <para>

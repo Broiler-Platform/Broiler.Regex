@@ -18,13 +18,14 @@
 namespace Broiler.Regex.Engine;
 
 /// <summary>
-/// One instruction of a <see cref="RegexProgram"/>: an operation, its three operands, the direction it reads in and its
-/// cost in work units (decision D8 of Broiler.VM's JSD-0081). It is written once, by the compiler, and never changed.
+/// One instruction of a <see cref="RegexProgram"/>, a step of the matcher ECMA-262 §22.2.2 builds for a pattern: an
+/// operation, its three operands, the direction it reads in and its cost in work units (decision D8 of Broiler.VM's
+/// JSD-0081). It is written once, by the compiler, and never changed.
 /// </summary>
-// Hairs-AI:           Origin=AI; Spec=JSD-0081 decision D8; IP=None; Security=Medium; Resources=0; Fingerprint=4FB6AB
+// Hairs-AI:           Origin=AI; Spec=JSD-0081 decision D8; IP=None; Security=Medium; Resources=0; Fingerprint=A00032
 // Hairs-Falsified-If: an instruction's operation, an operand, its cost or its direction reads back other than the value it was made with
 // Hairs-Human:        PENDING
-internal readonly struct RegexInstruction
+public readonly struct RegexInstruction
 {
     /// <summary>An instruction of <paramref name="op"/> with its operands, its cost and its direction.</summary>
     // Hairs-AI:           Origin=AI; IP=None; Security=Low; Resources=0; Fingerprint=CC5D98
@@ -39,17 +40,17 @@ internal readonly struct RegexInstruction
         RightToLeft = rightToLeft;
     }
 
-    /// <summary>What the instruction does.</summary>
-    internal readonly RegexOp Op;
+    /// <summary>What the instruction does; <see cref="RegexOp"/>'s members cite the clause each lowers.</summary>
+    public RegexOp Op { get; }
 
     /// <summary>The first operand, as <see cref="RegexOp"/>'s member names it.</summary>
-    internal readonly int A;
+    public int A { get; }
 
-    /// <summary>The second operand.</summary>
-    internal readonly int B;
+    /// <summary>The second operand, as <see cref="RegexOp"/>'s member names it.</summary>
+    public int B { get; }
 
-    /// <summary>The third operand.</summary>
-    internal readonly int C;
+    /// <summary>The third operand, as <see cref="RegexOp"/>'s member names it.</summary>
+    public int C { get; }
 
     /// <summary>
     /// The units the machine charges before it dispatches the instruction: one for the dispatch, as decision D8 counts
@@ -60,7 +61,7 @@ internal readonly struct RegexInstruction
     /// a back-reference charges its capture's length in code units on top when it runs, as that length is not known
     /// before. How the units are charged is <see cref="RegexMachine"/>'s remarks, "Charging".
     /// </summary>
-    internal readonly int Cost;
+    public int Cost { get; }
 
     /// <summary>
     /// Whether the instruction reads right to left: it stands in a look-behind's body, which ECMA-262 compiles with
@@ -69,5 +70,5 @@ internal readonly struct RegexInstruction
     /// back-reference compares its capture with the characters that end at the index. Every other instruction reads no
     /// direction.
     /// </summary>
-    internal readonly bool RightToLeft;
+    public bool RightToLeft { get; }
 }

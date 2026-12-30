@@ -5,7 +5,7 @@
 // --------------------
 // Relevant units:   15
 // Annotated:        15/15
-// Exempt:           6
+// Exempt:           7
 // Human-reviewed:   0/15
 // IP risk:          Low
 // Security risk:    High
@@ -136,6 +136,19 @@ public sealed class BroilerRegex
     // Hairs-AI:           Origin=AI; IP=None; Security=Low; Resources=0; Fingerprint=4C9AE6
     // Hairs-Human:        PENDING
     public int SlotCount => _program.SlotCount;
+
+    /// <summary>
+    /// The program the pattern was compiled to, which
+    /// <see cref="Match(ReadOnlySpan{char}, int, bool, Span{int}, RegexWorkCharge?, RegexMatchCeilings, out RegexLimit)"/> runs
+    /// (ECMA-262 §22.2.2, Pattern semantics): for a caller that executes it by other means than this library's machine, as an
+    /// engine does that writes machine code for a pattern. It is immutable, and one program serves every thread.
+    /// </summary>
+    /// <remarks>
+    /// <b>Its form is not stable.</b> <see cref="RegexProgram.FormVersion"/> moves whenever an operation, an operand, a cost
+    /// or the order of the work changes its meaning, and a caller that executes programs compares it with the form it was
+    /// written for before it reads one. A caller that only matches has no need of it.
+    /// </remarks>
+    public RegexProgram Program => _program;
 
     /// <summary>
     /// The pattern's group names: each name with the groups that carry it, each group with its name, and the group of a
