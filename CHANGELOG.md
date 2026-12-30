@@ -30,6 +30,33 @@ heading with nothing to report. A break of the published API that package valida
 **Changed** with the requirement (R1 to R11 of [`docs/roadmap.md`](docs/roadmap.md) section 6) that forces it, and
 in [`docs/suppressions.md`](docs/suppressions.md).
 
+## 0.1.0-preview.7 (2026-12-30; prepared, not published)
+
+*What this entry adds is what `0.1.0-preview.6`, the last published version, does not have. Publication is the owner's.*
+
+### Added
+
+- **A pattern's compiled program can be read.** `BroilerRegex.Program` answers the `RegexProgram` the library's own
+  machine runs, for a caller that executes a pattern by other means: Broiler.VM's native form, which writes machine code
+  for it. `RegexProgram`, `RegexInstruction`, `RegexOp` and `RegexStrings`, of `Broiler.Regex.Engine`, are public to be
+  read; none has a public constructor or a public member that changes it, and what builds and runs a program stays
+  internal. `RegexStrings.Key` is new, so that a table of strings can be read whole.
+- **`RegexProgram.FormVersion`, which is 1**, numbers the form of the programs. It moves when an operation, an operand, a
+  cost or the order in which work is charged changes its meaning, or an operation is added. The form is not stable between
+  versions: a caller that executes programs refuses every form but the one it was written for.
+
+### Changed
+
+None. The additions break nothing of `0.1.0-preview.6`, and a pack compared with it needs no suppression.
+
+### Observable changes
+
+None: every pattern matches, refuses and charges as in `0.1.0-preview.6`.
+
+### Data
+
+None.
+
 ## 0.1.0-preview.6 (2026-11-01; prepared, not published)
 
 *The owner published `0.1.0-preview.5` to nuget.org on 2026-10-29, from `24344b3` of `main` (publish run 40902832350),

@@ -105,6 +105,8 @@ pattern ──▶ RegexParser ──▶ AST ──▶ ProgramCompiler ──▶ 
   every position the scan skips and a back-reference's length are charged to the caller's meter,
   `RegexWorkCharge`, in blocks of 512 units paid before the work; `RegexMatchCeilings` holds the
   caller's step, frame and trail ceilings, each answered as `RegexStatus.LimitExceeded` naming it.
+  A pattern's program can be read through `BroilerRegex.Program`, by an engine that executes it by other
+  means, in the form `RegexProgram.FormVersion` numbers; the machine is internal.
 * **`CompileCharge.cs`** — one compilation's account (task 2.5, requirement R2): the caller's meter,
   charged in blocks of 512 units before the work as a match's is, and the caller's compile budget,
   past which no work is done. Each place whose work the pattern or the provider's data decides

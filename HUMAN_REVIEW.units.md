@@ -5,7 +5,7 @@ GENERATED - DO NOT EDIT MANUALLY. Regenerate with
 `CODE-ASSURANCE.md`, `assurance.manifest.json` and every generated source header from the
 product tree.
 
-> **Status: PENDING.** Human-reviewed: 0 of 384 relevant units. `dotnet hairs assurance check --root . --release`
+> **Status: PENDING.** Human-reviewed: 0 of 385 relevant units. `dotnet hairs assurance check --root . --release`
 > fails while any relevant unit is without a decision bound to its current fingerprint.
 
 ## 1. How To Use This File
@@ -50,12 +50,12 @@ did, which is the narrower and the more useful of the two.
 | Metric | Value |
 |---|---:|
 | Files scanned | 26 |
-| Code units | 717 |
-| Relevant | 384 |
-| Exempt | 333 |
-| Assessed | 384 of 384 (100%) |
-| Human reviewed | 0 of 384 (0%) |
-| Unverified | 384 |
+| Code units | 720 |
+| Relevant | 385 |
+| Exempt | 335 |
+| Assessed | 385 of 385 (100%) |
+| Human reviewed | 0 of 385 (0%) |
+| Unverified | 385 |
 | Aliases naming a decision | 0 |
 
 ## 4. Review States
@@ -67,11 +67,11 @@ annotations and the current fingerprints; nothing stores them.
 |---|---:|
 | NEW | 0 |
 | AI_ASSESSED | 0 |
-| HUMAN_PENDING | 384 |
+| HUMAN_PENDING | 385 |
 | HUMAN_APPROVED_PENDING_FINGERPRINT | 0 |
 | VERIFIED | 0 |
 | STALE | 0 |
-| EXEMPT | 333 |
+| EXEMPT | 335 |
 
 ## 5. Aliases In The Tree
 
@@ -89,14 +89,14 @@ relevant units in a state that blocks a release.
 | `Broiler.Regex/Ast/ClassStrings.cs` | 12 | 9 | 3 | 9 | None | High | 6/1 |
 | `Broiler.Regex/Ast/CodePointSet.cs` | 31 | 26 | 5 | 26 | Low | Medium | 11/0 |
 | `Broiler.Regex/Ast/RegexNode.cs` | 46 | 20 | 26 | 20 | None | Low | 0/0 |
-| `Broiler.Regex/BroilerRegex.cs` | 21 | 15 | 6 | 15 | Low | High | 14/14 |
+| `Broiler.Regex/BroilerRegex.cs` | 22 | 15 | 7 | 15 | Low | High | 14/14 |
 | `Broiler.Regex/CompileCharge.cs` | 29 | 10 | 19 | 10 | None | High | 2/2 |
 | `Broiler.Regex/Compiling/ProgramCompiler.cs` | 64 | 35 | 29 | 35 | None | High | 22/18 |
 | `Broiler.Regex/Engine/RegexInstruction.cs` | 8 | 1 | 7 | 1 | None | Medium | 1/0 |
 | `Broiler.Regex/Engine/RegexMachine.cs` | 70 | 42 | 28 | 42 | None | High | 30/17 |
 | `Broiler.Regex/Engine/RegexOp.cs` | 30 | 1 | 29 | 1 | None | Medium | 0/0 |
-| `Broiler.Regex/Engine/RegexProgram.cs` | 21 | 10 | 11 | 10 | None | High | 4/2 |
-| `Broiler.Regex/Engine/RegexStrings.cs` | 15 | 6 | 9 | 6 | None | High | 2/1 |
+| `Broiler.Regex/Engine/RegexProgram.cs` | 22 | 10 | 12 | 10 | None | High | 4/2 |
+| `Broiler.Regex/Engine/RegexStrings.cs` | 16 | 7 | 9 | 7 | None | High | 2/1 |
 | `Broiler.Regex/Parsing/RegexNesting.cs` | 8 | 5 | 3 | 5 | None | High | 3/2 |
 | `Broiler.Regex/Parsing/RegexParser.cs` | 96 | 72 | 24 | 72 | Low | High | 67/56 |
 | `Broiler.Regex/RegexDiagnostic.cs` | 63 | 9 | 54 | 9 | None | Low | 5/0 |
@@ -237,11 +237,11 @@ written out, so a unit that becomes `High` joins it at the next generation.
   - Falsified if: a call holds one frame more than its frame ceiling, answers LimitExceeded holding fewer, or a choice's frame is pushed with a mark
 - `Broiler.Regex.Engine.RegexMachine.SetRegister(int, int)` in `Broiler.Regex/Engine/RegexMachine.cs` - Security=High, Spec=none cited, `46CC5B`, PENDING
   - Falsified if: a write that changes a register leaves no trail cell, so backtracking keeps the value of a path that failed, or the trail holds one cell more than its ceiling
-- `Broiler.Regex.Engine.RegexProgram` in `Broiler.Regex/Engine/RegexProgram.cs` - Security=High, Spec=JSD-0081 decisions D5 and D8, `E22681`, PENDING
+- `Broiler.Regex.Engine.RegexProgram` in `Broiler.Regex/Engine/RegexProgram.cs` - Security=High, Spec=JSD-0081 decisions D5 and D8, `971A41`, PENDING
   - Falsified if: two threads matching one program at the same time answer differently from one thread matching it twice, or a match call writes a field of the program
 - `Broiler.Regex.Engine.RegexProgram.Match(ReadOnlySpan<char>, int, bool, Span<int>, RegexWorkCharge?, RegexMatchCeilings, out RegexLimit, out ulong)` in `Broiler.Regex/Engine/RegexProgram.cs` - Security=High, Spec=ECMA-262 s22.2.7.2, `775D0C`, PENDING
   - Falsified if: /b/ anchored at 0 of "ab" answers Match, /a(b)?/ on "a" writes a slot other than -1 for group 1, a call that reaches a ceiling answers Match or NoMatch, or a call that does not match leaves a slot other than -1
-- `Broiler.Regex.Engine.RegexStrings` in `Broiler.Regex/Engine/RegexStrings.cs` - Security=High, Spec=ECMA-262 s22.2.2.7, `40E33A`, PENDING
+- `Broiler.Regex.Engine.RegexStrings` in `Broiler.Regex/Engine/RegexStrings.cs` - Security=High, Spec=ECMA-262 s22.2.2.7, `DE711F`, PENDING
   - Falsified if: two strings that begin with the same character are kept in an order other than the class's, a string is kept under a character other than its first, or right to left other than its last, or a program's two occurrences of the same strings read in the same direction get two tables
 - `Broiler.Regex.Parsing.RegexNesting` in `Broiler.Regex/Parsing/RegexNesting.cs` - Security=High, Spec=JSD-0081 decision D6, `E3A9A6`, PENDING
   - Falsified if: with a limit of 512, a pattern of 511 nested groups is refused, or one of 512 nested groups or 512 nested v-mode classes is accepted
@@ -429,5 +429,5 @@ An assessment is a comment, so changing one moves no fingerprint anywhere, and n
 mechanical checks that it is right; the check holds its values to their vocabularies and no
 further.
 
-384 of the 384 assessed units declare `Origin=AI`. Reading a declaration is the only thing
+385 of the 385 assessed units declare `Origin=AI`. Reading a declaration is the only thing
 that makes it read.
